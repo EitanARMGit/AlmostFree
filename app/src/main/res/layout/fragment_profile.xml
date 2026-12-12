@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8FAFC"
+    android:layoutDirection="rtl">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="הפרופיל שלי 👤"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="#0F172A" />
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="4dp"
+            app:cardBackgroundColor="#FFFFFF">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:id="@+id/profileNameView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="שם משתמש"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="#0F172A" />
+
+                <TextView
+                    android:id="@+id/profileEmailView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="email@example.com"
+                    android:textSize="15sp"
+                    android:textColor="#64748B"
+                    android:layout_marginTop="6dp" />
+
+                <TextView
+                    android:id="@+id/profileDateView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="חבר/ה מאז: ינואר 2025"
+                    android:textSize="13sp"
+                    android:textColor="#94A3B8"
+                    android:layout_marginTop="8dp" />
+
+            </LinearLayout>
+
+        </androidx.cardview.widget.CardView>
+
+        <Button
+            android:id="@+id/btnMyProducts"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="המוצרים שלי 📦"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:background="@drawable/bg_rounded_button"
+            app:backgroundTint="@null"
+            android:textColor="#FFFFFF"
+            android:layout_marginTop="24dp" />
+
+        <Button
+            android:id="@+id/btnMessages"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="ההודעות שלי 💬"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:background="@drawable/bg_rounded_button"
+            app:backgroundTint="@null"
+            android:textColor="#FFFFFF"
+            android:layout_marginTop="12dp" />
+
+        <Button
+            android:id="@+id/btnAddProduct"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="פרסם מוצר חדש ➕"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:background="@drawable/bg_rounded_button"
+            app:backgroundTint="@null"
+            android:textColor="#FFFFFF"
+            android:layout_marginTop="12dp" />
+
+        <Button
+            android:id="@+id/btnViewPagerDemo"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="מדריך ותצוגת ViewPager2 📱"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:background="@drawable/bg_rounded_button"
+            app:backgroundTint="@null"
+            android:textColor="#FFFFFF"
+            android:layout_marginTop="12dp" />
+
+        <Button
+            android:id="@+id/btnLogout"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="התנתק מהמערכת 🚪"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:background="@drawable/bg_rounded_button_red"
+            app:backgroundTint="@null"
+            android:textColor="#FFFFFF"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="32dp" />
+
+    </LinearLayout>
+</ScrollView>

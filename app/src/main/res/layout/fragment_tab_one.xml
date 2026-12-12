@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp"
+    android:background="#FFFFFF">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="⭐"
+        android:textSize="60sp"
+        android:layout_marginBottom="16dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="אודות אפליקציית AlmostFree"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="#3157D5"
+        android:gravity="center"
+        android:layout_marginBottom="12dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="AlmostFree היא פלטפורמת המסחר החברתית המובילה בישראל למכירה וקנייה של יד שנייה בצורה חלקה, מהירה ומאובטחת."
+        android:textSize="16sp"
+        android:textColor="#555555"
+        android:gravity="center"
+        android:lineSpacingExtra="6dp" />
+
+</LinearLayout>

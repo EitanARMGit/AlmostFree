@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">My App</string>
+    <string name="product_title">פרסום מוצר חדש</string>
+    <string name="product_name">שם המוצר</string>
+    <string name="product_price">מחיר בשקלים</string>
+    <string name="product_description">תיאור המוצר</string>
+    <string name="publish_product">פרסם מוצר</string>
+    <string name="cancel">ביטול</string>
+</resources>

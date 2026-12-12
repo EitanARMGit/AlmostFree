@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F8FAFC"
+    android:layoutDirection="rtl">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/addProductToolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="#2563EB"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="פרסום מוצר חדש 📦"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:textColor="#0F172A" />
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp"
+                android:layout_marginTop="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <ImageView
+                        android:id="@+id/productImageView"
+                        android:layout_width="match_parent"
+                        android:layout_height="180dp"
+                        android:scaleType="centerCrop"
+                        android:background="#F1F5F9"
+                        android:contentDescription="תמונת מוצר לבחירה" />
+
+                    <Button
+                        android:id="@+id/selectImageButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:text="📷 בחר תמונה מהגלריה"
+                        android:background="@drawable/bg_rounded_button_gray"
+                        app:backgroundTint="@null"
+                        android:textColor="#FFFFFF"
+                        android:textStyle="bold"
+                        android:layout_marginTop="12dp" />
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <EditText
+                android:id="@+id/titleInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:hint="כותרת המוצר (לדוגמה: נעלי Nike)"
+                android:inputType="textCapSentences"
+                android:autofillHints="name"
+                android:background="@drawable/bg_rounded_input"
+                android:layout_marginTop="16dp" />
+
+            <EditText
+                android:id="@+id/priceInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:hint="מחיר בשקלים (לדוגמה: 180)"
+                android:inputType="numberDecimal"
+                android:importantForAutofill="no"
+                android:background="@drawable/bg_rounded_input"
+                android:layout_marginTop="12dp" />
+
+            <Spinner
+                android:id="@+id/categorySpinner"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_spinner_dropdown"
+                android:padding="8dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="מצב המוצר:"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:textColor="#334155"
+                android:layout_marginTop="14dp" />
+
+            <RadioGroup
+                android:id="@+id/conditionRadioGroup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="6dp">
+
+                <RadioButton
+                    android:id="@+id/radioNew"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="חדש"
+                    android:checked="true"
+                    android:textSize="14sp" />
+
+                <RadioButton
+                    android:id="@+id/radioLikeNew"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="כמו חדש"
+                    android:layout_marginStart="16dp"
+                    android:textSize="14sp" />
+
+                <RadioButton
+                    android:id="@+id/radioUsed"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="משומש"
+                    android:layout_marginStart="16dp"
+                    android:textSize="14sp" />
+
+            </RadioGroup>
+
+            <CheckBox
+                android:id="@+id/fastDeliveryCheckbox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🚚 כולל אפשרות למשלוח מהיר"
+                android:textSize="15sp"
+                android:textColor="#334155"
+                android:layout_marginTop="8dp" />
+
+            <EditText
+                android:id="@+id/locationInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:hint="מיקום (לדוגמה: תל אביב)"
+                android:inputType="text"
+                android:autofillHints="address"
+                android:background="@drawable/bg_rounded_input"
+                android:layout_marginTop="12dp" />
+
+            <EditText
+                android:id="@+id/descriptionInput"
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:gravity="top"
+                android:hint="תיאור מפורט של המוצר..."
+                android:inputType="textMultiLine|textCapSentences"
+                android:background="@drawable/bg_rounded_input"
+                android:layout_marginTop="12dp"
+                android:padding="12dp" />
+
+            <ProgressBar
+                android:id="@+id/uploadProgressBar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:visibility="gone"
+                android:layout_marginTop="12dp" />
+
+            <Button
+                android:id="@+id/publishButton"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:text="פרסם מוצר"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:background="@drawable/bg_rounded_button"
+                app:backgroundTint="@null"
+                android:textColor="#FFFFFF"
+                android:layout_marginTop="24dp" />
+
+            <Button
+                android:id="@+id/cancelButton"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:text="ביטול"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:background="@drawable/bg_rounded_button_red"
+                app:backgroundTint="@null"
+                android:textColor="#FFFFFF"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="24dp" />
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
