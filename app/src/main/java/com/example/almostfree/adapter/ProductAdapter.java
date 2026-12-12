@@ -93,8 +93,8 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
             }
         });
 
-        // Owner actions
-        if (showOwnerActions || (currentUserId != null && currentUserId.equals(product.getSellerId()))) {
+        // Owner actions (shown only when explicitly enabled, e.g., in My Products)
+        if (showOwnerActions && (currentUserId == null || currentUserId.equals(product.getSellerId()))) {
             holder.editButton.setVisibility(View.VISIBLE);
             holder.deleteButton.setVisibility(View.VISIBLE);
 

@@ -12,6 +12,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -92,7 +93,7 @@ public class MyProductsFragment extends Fragment {
 
             @Override
             public void onDeleteClick(Product product) {
-                deleteProduct(product);
+                confirmDeleteProduct(product);
             }
         });
 
@@ -171,6 +172,16 @@ public class MyProductsFragment extends Fragment {
                         }
                     }
                 });
+    }
+
+    private void confirmDeleteProduct(Product product) {
+        if (getContext() == null) return;
+        new AlertDialog.Builder(getContext())
+                .setTitle("מחיקת מוצר")
+                .setMessage("האם אתה בטוח שברצונך למחוק את \"" + product.getTitle() + "\"?")
+                .setPositiveButton("מחק", (dialog, which) -> deleteProduct(product))
+                .setNegativeButton("ביטול", null)
+                .show();
     }
 
     private void deleteProduct(Product product) {

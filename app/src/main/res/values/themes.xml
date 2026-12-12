@@ -6,4 +6,10 @@
     </style>
 
     <style name="Theme.ALmostFree" parent="Base.Theme.ALmostFree" />
+
+    <style name="ToolbarPopupTheme" parent="ThemeOverlay.AppCompat.Light">
+        <item name="android:colorBackground">#FFFFFF</item>
+        <item name="android:textColorPrimary">#0F172A</item>
+        <item name="android:textColorSecondary">#334155</item>
+    </style>
 </resources>

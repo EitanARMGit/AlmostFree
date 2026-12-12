@@ -2,12 +2,15 @@ package com.example.almostfree;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -84,7 +87,7 @@ public class MyProductsActivity extends AppCompatActivity {
 
             @Override
             public void onDeleteClick(Product product) {
-                deleteProduct(product);
+                confirmDeleteProduct(product);
             }
         });
 
@@ -93,6 +96,26 @@ public class MyProductsActivity extends AppCompatActivity {
 
         loadFavorites();
         loadMyProducts();
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.main_menu, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        int id = item.getItemId();
+        if (id == R.id.action_about) {
+            startActivity(new Intent(this, ViewPagerActivity.class));
+            return true;
+        } else if (id == R.id.action_refresh) {
+            loadMyProducts();
+            Toast.makeText(this, "המוצרים רועננו", Toast.LENGTH_SHORT).show();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
     }
 
     private void loadFavorites() {
@@ -158,6 +181,15 @@ public class MyProductsActivity extends AppCompatActivity {
                         Toast.makeText(MyProductsActivity.this, "שגיאה בטעינת המוצרים: " + error.getMessage(), Toast.LENGTH_SHORT).show();
                     }
                 });
+    }
+
+    private void confirmDeleteProduct(Product product) {
+        new AlertDialog.Builder(this)
+                .setTitle("מחיקת מוצר")
+                .setMessage("האם אתה בטוח שברצונך למחוק את \"" + product.getTitle() + "\"?")
+                .setPositiveButton("מחק", (dialog, which) -> deleteProduct(product))
+                .setNegativeButton("ביטול", null)
+                .show();
     }
 
     private void deleteProduct(Product product) {

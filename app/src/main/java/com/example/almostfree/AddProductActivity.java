@@ -21,6 +21,7 @@ import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
@@ -73,7 +74,7 @@ public class AddProductActivity extends AppCompatActivity {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
             getSupportActionBar().setTitle("פרסום מוצר חדש");
         }
-        toolbar.setNavigationOnClickListener(v -> finish());
+        toolbar.setNavigationOnClickListener(v -> handleCancel());
 
         productImageView = findViewById(R.id.productImageView);
         selectImageButton = findViewById(R.id.selectImageButton);
@@ -132,7 +133,20 @@ public class AddProductActivity extends AppCompatActivity {
 
         publishButton.setOnClickListener(v -> saveProduct());
 
-        cancelButton.setOnClickListener(v -> finish());
+        cancelButton.setOnClickListener(v -> handleCancel());
+    }
+
+    private void handleCancel() {
+        if (editingProduct != null) {
+            new AlertDialog.Builder(this)
+                    .setTitle("ביטול עריכה")
+                    .setMessage("האם אתה בטוח שברצונך לצאת מבלי לשמור את השינויים?")
+                    .setPositiveButton("צא", (dialog, which) -> finish())
+                    .setNegativeButton("המשך עריכה", null)
+                    .show();
+        } else {
+            finish();
+        }
     }
 
     private void setupCategorySpinner() {
@@ -193,11 +207,24 @@ public class AddProductActivity extends AppCompatActivity {
             return;
         }
 
+        String finalCondition = condition;
+        if (editingProduct != null) {
+            new AlertDialog.Builder(this)
+                    .setTitle("שמירת שינויים")
+                    .setMessage("האם אתה בטוח שברצונך לשמור את השינויים שביצעת?")
+                    .setPositiveButton("שמור שינויים", (dialog, which) -> uploadAndSaveProduct(title, price, category, location, description, finalCondition, fastDelivery))
+                    .setNegativeButton("ביטול", null)
+                    .show();
+        } else {
+            uploadAndSaveProduct(title, price, category, location, description, finalCondition, fastDelivery);
+        }
+    }
+
+    private void uploadAndSaveProduct(String title, double price, String category, String location, String description, String finalCondition, boolean fastDelivery) {
         publishButton.setEnabled(false);
         uploadProgressBar.setVisibility(View.VISIBLE);
 
         // Process image in background thread with optimized size/quality for instant upload
-        String finalCondition = condition;
         new Thread(() -> {
             String finalImageUrl = existingImageUrl != null ? existingImageUrl : "";
 

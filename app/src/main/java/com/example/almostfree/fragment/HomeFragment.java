@@ -1,6 +1,8 @@
 package com.example.almostfree.fragment;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.text.Editable;
@@ -59,6 +61,7 @@ public class HomeFragment extends Fragment {
     private String currentCategory = "הכל";
     private int currentSort = 0; // 0: Newest, 1: Low to High, 2: High to Low
     private String searchQuery = "";
+    private CountDownTimer countDownTimer;
 
     @Nullable
     @Override
@@ -76,25 +79,7 @@ public class HomeFragment extends Fragment {
         progressBar = view.findViewById(R.id.progressBar);
         countdownTimerView = view.findViewById(R.id.countdownTimerView);
 
-        // CountDownTimer demonstration
-        new CountDownTimer(86400000, 1000) {
-            @Override
-            public void onTick(long millisUntilFinished) {
-                long hours = (millisUntilFinished / (1000 * 60 * 60)) % 24;
-                long minutes = (millisUntilFinished / (1000 * 60)) % 60;
-                long seconds = (millisUntilFinished / 1000) % 60;
-                if (countdownTimerView != null) {
-                    countdownTimerView.setText(String.format("⏰ מבצע יומי מוגבל: %02d:%02d:%02d", hours, minutes, seconds));
-                }
-            }
-
-            @Override
-            public void onFinish() {
-                if (countdownTimerView != null) {
-                    countdownTimerView.setText("⏰ המבצע הסתיים!");
-                }
-            }
-        }.start();
+        startCountdownTimer();
 
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
         adapter = new ProductAdapter(getContext(), displayedProducts, favoritesMap,
@@ -130,6 +115,51 @@ public class HomeFragment extends Fragment {
         loadData();
 
         return view;
+    }
+
+    private void startCountdownTimer() {
+        if (countDownTimer != null) {
+            countDownTimer.cancel();
+        }
+
+        SharedPreferences prefs = requireContext().getSharedPreferences("almostfree_prefs", Context.MODE_PRIVATE);
+        long now = System.currentTimeMillis();
+        long endTime = prefs.getLong("promo_end_time", 0L);
+
+        if (endTime <= now) {
+            endTime = now + 86400000L; // 24 hours from first start
+            prefs.edit().putLong("promo_end_time", endTime).apply();
+        }
+
+        long millisRemaining = endTime - now;
+
+        countDownTimer = new CountDownTimer(millisRemaining, 1000) {
+            @Override
+            public void onTick(long millisUntilFinished) {
+                long hours = (millisUntilFinished / (1000 * 60 * 60)) % 24;
+                long minutes = (millisUntilFinished / (1000 * 60)) % 60;
+                long seconds = (millisUntilFinished / 1000) % 60;
+                if (countdownTimerView != null) {
+                    countdownTimerView.setText(String.format("⏰ מבצע יומי מוגבל: %02d:%02d:%02d", hours, minutes, seconds));
+                }
+            }
+
+            @Override
+            public void onFinish() {
+                if (countdownTimerView != null) {
+                    countdownTimerView.setText("⏰ המבצע הסתיים!");
+                }
+            }
+        }.start();
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        if (countDownTimer != null) {
+            countDownTimer.cancel();
+            countDownTimer = null;
+        }
     }
 
     private void setupSpinners() {

@@ -3,34 +3,43 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:gravity="center"
-    android:padding="24dp"
-    android:background="#FFFFFF">
+    android:padding="20dp"
+    android:background="#FFFFFF"
+    android:layoutDirection="rtl">
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
         android:text="💡"
-        android:textSize="60sp"
-        android:layout_marginBottom="16dp" />
+        android:textSize="48sp"
+        android:layout_marginBottom="8dp" />
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="טיפים לקנייה ומכירה בטוחה"
-        android:textSize="24sp"
+        android:textSize="22sp"
         android:textStyle="bold"
         android:textColor="#3157D5"
         android:gravity="center"
-        android:layout_marginBottom="12dp" />
+        android:layout_marginBottom="6dp" />
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="1. נפגשו במקומות ציבוריים ומוארים.\n2. בדקו את המוצר היטב לפני תשלום.\n3. השתמשו בצ'אט המאובטח של האפליקציה לתקשורת עם המוכר."
-        android:textSize="16sp"
-        android:textColor="#555555"
+        android:text="לחצו על טיפ מהרשימה לצפייה בפירוט:"
+        android:textSize="14sp"
+        android:textColor="#64748B"
         android:gravity="center"
-        android:lineSpacingExtra="6dp" />
+        android:layout_marginBottom="12dp" />
+
+    <ListView
+        android:id="@+id/tipsListView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="#E2E8F0"
+        android:dividerHeight="1dp" />
 
 </LinearLayout>
